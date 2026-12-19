@@ -76,7 +76,6 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="auto"
 )
-st.markdown("""<div title="jerrylin119 設計 系統 No.01" style="position:fixed;right:20px;bottom:60px;z-index:99999;pointer-events:none;opacity:0.92;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 162" width="64" height="65" role="img" aria-label="jerrylin119 設計 系統 No.01"><circle cx="80" cy="75" r="70" fill="#C8102E"/><circle cx="80" cy="75" r="60" fill="none" stroke="#FFFFFF" stroke-width="1.5"/><text x="80" y="91" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="44" fill="#FFFFFF">JL</text><text x="80" y="113" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#FFFFFF">119</text><rect x="38" y="131" width="84" height="28" rx="14" fill="#1F3A5F" stroke="#FFFFFF" stroke-width="2"/><text x="80" y="150" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="15" fill="#FFFFFF">No.01</text></svg></div>""", unsafe_allow_html=True)
 
 # 自訂樣式
 st.markdown("""
@@ -183,6 +182,10 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
+
+def render_designer_badge():
+    """淡灰浮水印標誌：僅放在申請首頁底部右下角，不隨捲動或後台頁面固定顯示。"""
+    st.markdown("""<div title="jerrylin119 設計 系統 No.01" style="display:flex;justify-content:flex-end;align-items:flex-end;margin:28px 0 8px 0;padding-right:4px;pointer-events:none;opacity:0.45;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 162" width="64" height="65" role="img" aria-label="jerrylin119 設計 系統 No.01"><circle cx="80" cy="75" r="70" fill="#8C99A6"/><circle cx="80" cy="75" r="60" fill="none" stroke="#FFFFFF" stroke-width="1.5"/><text x="80" y="91" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="44" fill="#FFFFFF">JL</text><text x="80" y="113" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#FFFFFF">119</text><rect x="38" y="131" width="84" height="28" rx="14" fill="#5A6778" stroke="#FFFFFF" stroke-width="2"/><text x="80" y="150" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="bold" font-size="15" fill="#FFFFFF">No.01</text></svg></div>""", unsafe_allow_html=True)
 
 def get_local_ip():
     try:
@@ -961,6 +964,7 @@ if not st.session_state.is_admin:
             
         # 已成功送出：只顯示收執聯，隱藏上傳表單，避免同仁以為沒送出而重複上傳
         st.info("✅ 本案已成功送出並存檔，**請勿重複上傳**。如需送下一筆，請按上方「繼續提交下一筆申請案件」。")
+        render_designer_badge()
         st.stop()
 
     # 疑似重複送件：先請同仁確認，避免同一案件重複出現
@@ -988,6 +992,7 @@ if not st.session_state.is_admin:
                 st.session_state.pending_submission = None
                 st.session_state.upload_ver += 1
                 st.rerun()
+        render_designer_badge()
         st.stop()
 
     # 申請交件表單區
@@ -1158,6 +1163,8 @@ if not st.session_state.is_admin:
 
                 except Exception as e:
                     st.error(f"❌ 處理發生錯誤: {str(e)}")
+
+    render_designer_badge()
 
 # =========================================================================
 # 模式 B：各大隊及業務科 審核管理後台 (Reviewer / Admin Mode - 完整功能)
